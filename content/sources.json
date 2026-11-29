@@ -1,0 +1,194 @@
+{
+ "cat:K2": {
+  "title": "Academy catalog, Laboratory Information Systems domain",
+  "label": "Academy catalog",
+  "tier": "3",
+  "citation": "Academy catalog, Laboratory Information Systems domain",
+  "url": "",
+  "date": "2026"
+ },
+ "deck:2023_202342": {
+  "title": "deck 2023_202342: End-of-Life Planning for the LIS: Data Archiving",
+  "label": "API talk 2023: End-of-Life Planning for",
+  "tier": "3",
+  "citation": "deck 2023_202342: End-of-Life Planning for the LIS: Data Archiving",
+  "url": "",
+  "date": "2023"
+ },
+ "deck:2024_202405": {
+  "title": "deck 2024_202405: AP and CP: Blurred Lines for Pathology Informatics Practice and The Evolution of Patient Care",
+  "label": "API talk 2024: AP and CP:",
+  "tier": "3",
+  "citation": "deck 2024_202405: AP and CP: Blurred Lines for Pathology Informatics Practice and The Evolution of Patient Care",
+  "url": "",
+  "date": "2024"
+ },
+ "deck:2024_202434": {
+  "title": "deck 2024_202434: Reporting Discrete Non-Gynecologic Cytology Diagnoses in Epic Beaker AP Based on Standardized Terminologies",
+  "label": "API talk 2024: Reporting Discrete Non-Gynecologic",
+  "tier": "3",
+  "citation": "deck 2024_202434: Reporting Discrete Non-Gynecologic Cytology Diagnoses in Epic Beaker AP Based on Standardized Terminologies",
+  "url": "",
+  "date": "2024"
+ },
+ "deck:2025_030": {
+  "title": "deck 2025_030: Enabling Interoperability: Seamless Integration of Consultation Cases with LIS",
+  "label": "API talk 2025: Enabling Interoperability: Seamless",
+  "tier": "3",
+  "citation": "deck 2025_030: Enabling Interoperability: Seamless Integration of Consultation Cases with LIS",
+  "url": "",
+  "date": "2025"
+ },
+ "jpi:24843824": {
+  "title": "Autoverification in a core clinical chemistry laboratory at an academic medical center.",
+  "label": "Krasowski et al. 2014",
+  "tier": "2",
+  "citation": "Krasowski MD, Davis SR, Drees D, et al. Autoverification in a core clinical chemistry laboratory at an academic medical center. J Pathol Inform. 2014;5:13. doi:10.4103/2153-3539.129450 PMID:24843824",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4023033/",
+  "date": "2014"
+ },
+ "jpi:26955505": {
+  "title": "Implementation of Epic Beaker Clinical Pathology at an academic medical center.",
+  "label": "Krasowski et al. 2016",
+  "tier": "2",
+  "citation": "Krasowski MD, Wilford JD, Howard W, et al. Implementation of Epic Beaker Clinical Pathology at an academic medical center. J Pathol Inform. 2016;7:7. doi:10.4103/2153-3539.175798 PMID:26955505",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4763507/",
+  "date": "2016"
+ },
+ "jpi:29114434": {
+  "title": "Usability Evaluation of Laboratory Information Systems.",
+  "label": "Mathews et al. 2017",
+  "tier": "2",
+  "citation": "Mathews A, Marc D. Usability Evaluation of Laboratory Information Systems. J Pathol Inform. 2017;8:40. doi:10.4103/jpi.jpi_24_17 PMID:29114434",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5653961/",
+  "date": "2017"
+ },
+ "jpi:29387505": {
+  "title": "Implementation of Epic Beaker Anatomic Pathology at an Academic Medical Center.",
+  "label": "Blau et al. 2017",
+  "tier": "2",
+  "citation": "Blau JL, Wilford JD, Dane SK, et al. Implementation of Epic Beaker Anatomic Pathology at an Academic Medical Center. J Pathol Inform. 2017;8:47. doi:10.4103/jpi.jpi_31_17 PMID:29387505",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5760958/",
+  "date": "2017"
+ },
+ "jpi:31463161": {
+  "title": "Process Variation Detection using Missing Data in a Multihospital Community Practice Anatomic Pathology Laboratory.",
+  "label": "Galliano et al. 2019",
+  "tier": "2",
+  "citation": "Galliano GE. Process Variation Detection using Missing Data in a Multihospital Community Practice Anatomic Pathology Laboratory. J Pathol Inform. 2019;10:25. doi:10.4103/jpi.jpi_18_19 PMID:31463161",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6686573/",
+  "date": "2019"
+ },
+ "jpi:34221632": {
+  "title": "Integrating the Health-care Enterprise Pathology and Laboratory Medicine Guideline for Digital Pathology Interoperability.",
+  "label": "Dash et al. 2021",
+  "tier": "2",
+  "citation": "Dash RC, Jones N, Merrick R, et al. Integrating the Health-care Enterprise Pathology and Laboratory Medicine Guideline for Digital Pathology Interoperability. J Pathol Inform. 2021;12:16. doi:10.4103/jpi.jpi_98_20 PMID:34221632",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8240547/",
+  "date": "2021"
+ },
+ "jpi:36268082": {
+  "title": "Customized middleware experience in a tertiary care hospital hematology laboratory.",
+  "label": "Roland et al. 2022",
+  "tier": "2",
+  "citation": "Roland K, Yakimec J, Markin T, et al. Customized middleware experience in a tertiary care hospital hematology laboratory. J Pathol Inform. 2022;13:100143. doi:10.1016/j.jpi.2022.100143 PMID:36268082",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9577123/",
+  "date": "2022"
+ },
+ "jpi:40786003": {
+  "title": "Data migration, validation and implementation of a new laboratory information system (LIS) in an academic pathology department, using Ellkay data archive, and Epic Beaker anatomic and clinical patholo",
+  "label": "Benitez et al. 2025",
+  "tier": "2",
+  "citation": "Benitez J, An A, Santos AB, et al. Data migration, validation and implementation of a new laboratory information system (LIS) in an academic pathology department, using Ellkay data archive, and Epic Beaker anatomic and clinical pathology modules. J Pathol Inform. 2025;18:100459. doi:10.1016/j.jpi.2025.100459 PMID:40786003",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12332207/",
+  "date": "2025"
+ },
+ "reg:cfr42-1105": {
+  "title": "42 CFR 493.1105 Retention requirements (CLIA)",
+  "label": "CLIA 493.1105",
+  "tier": "1",
+  "citation": "CMS/HHS via eCFR. 42 CFR 493.1105 Retention requirements (CLIA). 2025-01-01 version. https://www.ecfr.gov/current/title-42/section-493.1105 (retrieved 2026-11-28)",
+  "url": "https://www.ecfr.gov/current/title-42/section-493.1105",
+  "date": "2025"
+ },
+ "reg:cfr42-1251": {
+  "title": "42 CFR 493.1251 Procedure manual (CLIA)",
+  "label": "CLIA 493.1251",
+  "tier": "1",
+  "citation": "CMS/HHS via eCFR. 42 CFR 493.1251 Procedure manual (CLIA). 2025-01-01 version. https://www.ecfr.gov/current/title-42/section-493.1251 (retrieved 2026-11-28)",
+  "url": "https://www.ecfr.gov/current/title-42/section-493.1251",
+  "date": "2025"
+ },
+ "reg:cfr42-1253": {
+  "title": "42 CFR 493.1253 Establishment and verification of performance specifications (CLIA)",
+  "label": "CLIA 493.1253",
+  "tier": "1",
+  "citation": "CMS/HHS via eCFR. 42 CFR 493.1253 Establishment and verification of performance specifications (CLIA). 2025-01-01 version. https://www.ecfr.gov/current/title-42/section-493.1253 (retrieved 2026-11-28)",
+  "url": "https://www.ecfr.gov/current/title-42/section-493.1253",
+  "date": "2025"
+ },
+ "reg:cfr42-1256": {
+  "title": "42 CFR 493.1256 Control procedures (CLIA)",
+  "label": "CLIA 493.1256",
+  "tier": "1",
+  "citation": "CMS/HHS via eCFR. 42 CFR 493.1256 Control procedures (CLIA). 2025-01-01 version. https://www.ecfr.gov/current/title-42/section-493.1256 (retrieved 2026-11-28)",
+  "url": "https://www.ecfr.gov/current/title-42/section-493.1256",
+  "date": "2025"
+ },
+ "reg:cfr42-1283": {
+  "title": "42 CFR 493.1283 Test records (CLIA)",
+  "label": "CLIA 493.1283",
+  "tier": "1",
+  "citation": "CMS/HHS via eCFR. 42 CFR 493.1283 Test records (CLIA). 2025-01-01 version. https://www.ecfr.gov/current/title-42/section-493.1283 (retrieved 2026-11-28)",
+  "url": "https://www.ecfr.gov/current/title-42/section-493.1283",
+  "date": "2025"
+ },
+ "reg:cfr42-1291": {
+  "title": "42 CFR 493.1291 Test report, including electronic data transmission requirements (CLIA)",
+  "label": "CLIA 493.1291",
+  "tier": "1",
+  "citation": "CMS/HHS via eCFR. 42 CFR 493.1291 Test report, including electronic data transmission requirements (CLIA). 2025-01-01 version. https://www.ecfr.gov/current/title-42/section-493.1291 (retrieved 2026-11-28)",
+  "url": "https://www.ecfr.gov/current/title-42/section-493.1291",
+  "date": "2025"
+ },
+ "reg:cfr42-1445": {
+  "title": "42 CFR 493.1445 Laboratory director responsibilities, high complexity testing (CLIA)",
+  "label": "CLIA 493.1445",
+  "tier": "1",
+  "citation": "CMS/HHS via eCFR. 42 CFR 493.1445 Laboratory director responsibilities, high complexity testing (CLIA). 2025-01-01 version. https://www.ecfr.gov/current/title-42/section-493.1445 (retrieved 2026-11-28)",
+  "url": "https://www.ecfr.gov/current/title-42/section-493.1445",
+  "date": "2025"
+ },
+ "spec:ABPath#002": {
+  "title": "ABPath Management and Informatics content specifications",
+  "label": "ABPath Management and Info",
+  "tier": "1",
+  "citation": "ABPath Management and Informatics content specifications",
+  "url": "",
+  "date": "2026"
+ },
+ "toolkit:1Useofth": {
+  "title": "LIS Toolkit white paper: methodology for assessing LIS functionality",
+  "label": "API LIS Toolkit",
+  "tier": "3",
+  "citation": "LIS Toolkit white paper: methodology for assessing LIS functionality",
+  "url": "https://apai.memberclicks.net/lis-toolkit (public download); local: ~/Projects/api-archive/api_site/toolkit/1._Use_of_the_LIS_Toolkit_-_White_Paper_-_V_1.0.pdf",
+  "date": "2014-2019 (version 1.0, date unverified)"
+ },
+ "toolkit:AppendixI-": {
+  "title": "LIS Toolkit Appendix I: 850 LIS functionality statements",
+  "label": "API LIS Toolkit",
+  "tier": "3",
+  "citation": "LIS Toolkit Appendix I: 850 LIS functionality statements",
+  "url": "https://apai.memberclicks.net/lis-toolkit (public download); local: ~/Projects/api-archive/api_site/toolkit/Appendix_I_-_LIS_Functionality_Statements__-_V_1.0.pdf",
+  "date": "2014-2019 (version 1.0, date unverified)"
+ },
+ "toolkit:AppendixII": {
+  "title": "LIS Toolkit Appendix II: scenarios for live LIS demonstrations",
+  "label": "API LIS Toolkit",
+  "tier": "3",
+  "citation": "LIS Toolkit Appendix II: scenarios for live LIS demonstrations",
+  "url": "https://apai.memberclicks.net/lis-toolkit (public download); local: ~/Projects/api-archive/api_site/toolkit/Appendix_II_-_LIS_Functionality_Scenarios_-_V_1.0.pdf",
+  "date": "2014-2019 (version 1.0, date unverified)"
+ }
+}

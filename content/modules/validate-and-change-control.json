@@ -1,0 +1,289 @@
+{
+ "slug": "validate-and-change-control",
+ "order": 3,
+ "title": "Validate and change-control a laboratory system",
+ "duration": "35 minutes",
+ "level": "Intermediate",
+ "paths": [
+  "Specialist",
+  "Leader"
+ ],
+ "status": "Draft, pending expert review",
+ "summary": "Work out what testing and change control should have caught when a routine upgrade changed specimen labels, and learn what CLIA does and does not say about it.",
+ "case": {
+  "title": "The labels that changed overnight",
+  "paragraphs": [
+   "Over a weekend, the hospital's LIS vendor applied a routine upgrade to the production system. The release notes mentioned \"label template improvements\". The hospital IT change board approved the upgrade as low risk. Nobody from the laboratory read the notes closely.",
+   "On Monday the specimen labels print with the barcode closer to the edge and the patient name wrapped onto a second line. Phlebotomists see nothing wrong. At 07:30 the core laboratory's automated sorter starts rejecting tubes it cannot scan. Technologists relabel them by hand from the requisition.",
+   "By mid-morning the outpatient draw station reports that the collection time is missing from some labels, which delays coagulation tests. Two relabeled tubes are found with swapped patient stickers before testing. The laboratory director hears about the problem from a supervisor in the corridor, not from IT.",
+   "The vendor says the upgrade passed its own testing. The hospital's test system was last refreshed from production eleven months ago and still has an older printer setup. Nobody ran a label scenario against the sorter. IT says rolling back means restoring Friday's backup, and nobody knows what would be lost, because the weekend's orders are already in the system."
+  ],
+  "decision": "What should validation and change control have caught before this upgrade reached production, and who should have had the authority to stop it?",
+  "note": "Synthetic teaching case written for this course."
+ },
+ "explainer": [
+  {
+   "id": "terms",
+   "h": "Validation, verification and what CLIA names",
+   "paras": [
+    "These words are used loosely, so fix them first. In CLIA, verification has a narrow meaning. A laboratory that introduces an unmodified, FDA-cleared test system must show, before it reports patient results, that it can obtain performance comparable to the manufacturer's. It must also check that the manufacturer's reference intervals suit its own patients. [[src:reg:cfr42-1253]]",
+    "If the laboratory modifies a cleared system, uses an in-house method, or has no manufacturer specifications, CLIA requires it to establish its own performance specifications first. In both cases the work must be documented, and calibration and control procedures are set from the specifications that were verified or established. [[src:reg:cfr42-1253]]",
+    "Validation of an LIS is a different, practice-based use of the word. One site described it as treating its existing procedures as the standard and testing whether the new build reproduced them. [[src:jpi:40786003]] That is good practice drawn from a single site, not a CLIA definition. A working rule: in CLIA's sense, verification confirms a claim someone else made about a test system. Validation, as the word is used for an LIS, asks whether the configured system fits what your laboratory does."
+   ],
+   "callout": "Whether a particular LIS build or upgrade counts as a test system under the performance-specification rule is not answered in the CLIA sections reviewed for this module. Ask your director and your accreditor how your laboratory treats it.",
+   "keep": "CLIA verification checks a manufacturer's claim for a test system; LIS validation is a practice term for showing the configured system fits your workflow."
+  },
+  {
+   "id": "clia-lis",
+   "h": "What CLIA says about the LIS, and what it leaves out",
+   "paras": [
+    "Several CLIA sections bear on an LIS change, although none is written as LIS change control. The laboratory must have a manual or electronic system that ensures results and patient-specific data move accurately, reliably and on time from the point of entry, interfaced or manual, to the final report destination. This includes calculated results and results sent electronically to other systems. [[src:reg:cfr42-1291]]",
+    "Procedures, and any changes to them, must be approved, signed and dated by the current laboratory director before use. The procedure manual must also say what to do if a test system becomes inoperable. [[src:reg:cfr42-1251]] The director may delegate duties but remains responsible for seeing that they are performed. [[src:reg:cfr42-1445]] For high-complexity testing, the director must also ensure that results are reported only when the system is functioning properly, and that remedial action is documented after significant deviations. [[src:reg:cfr42-1445]]",
+    "Performance-specification records must be kept for as long as the test system is in use and at least 2 years. Each test procedure must be kept at least 2 years after it is discontinued, with dates of initial use and discontinuance. Pathology reports must be kept at least 10 years. [[src:reg:cfr42-1105]]",
+    "Here is what CLIA does not say, at least in the sections reviewed. It does not describe how to test an LIS upgrade, how to rank a change by risk, what a rollback plan contains or who sits on a change board. The pathology board lists change control, non-conformances and incidents, FMEA and root cause analysis among the management topics a pathologist should know. [[src:spec:ABPath#002]] It does not say how to carry them out. Check your current accreditation checklist for LIS requirements; its text was not part of the material reviewed."
+   ],
+   "callout": "Regulation versus practice: director approval of procedure changes, accurate data transmission and record retention are regulation. How you test, approve and roll back an LIS change is practice and local policy. Do not tell colleagues that CLIA requires a particular test plan for an LIS upgrade. The text reviewed does not say that.",
+   "keep": "CLIA requires accurate data flow, director-approved procedure changes and retained records; it does not spell out LIS change control."
+  },
+  {
+   "id": "test-plans",
+   "h": "Test plans and scenarios",
+   "paras": [
+    "A test plan answers four questions. What is changing? What depends on it? What will you try? What counts as a pass? Dependency is where the case went wrong. A label is not just a printout. Instruments, collection sites and other areas read it, and a change to it reaches all of them.",
+    "One site built a dry run from 45 consecutive cases from a typical workday and simulated its workflow steps, including printing labels, cassettes and slides. Where feasible, barcode steps were tried on two scanner models. More than 99% of the steps simulated passed without a major deficiency. [[src:jpi:40786003]] Go-live still produced many problems. The dry run placed orders through the LIS's own requisition entry function, so ordering from other modules and the order-to-test interface, built by other teams, were not tested. Separately, labels from the new LIS could not be read by a staining platform, an issue found late in validation, and slides had to be labeled twice as a work-round. [[src:jpi:40786003]] This is one site's account, but the lesson is useful: scope matters more than the pass rate.",
+    "The same site saw differences between the workflow it validated in the test environment and the live one, including a screen used for grossing. [[src:jpi:40786003]] A test system that no longer matches production proves little. Another site had subject experts run integrated tests on every orderable test and result component. Even so, barcodes that were heavily tested still caused scan errors on core laboratory analyzers after go-live, linked to label placement and new label printers, and were mostly resolved within 2 weeks. [[src:jpi:26955505]] [[src:jpi:26955505]]",
+    "The API LIS Toolkit offers scripted scenarios. They were written for vendor selection, not change testing. Its examples include starting a specimen without a valid registration number and merging two orders. [[src:toolkit:1Useofth]] Its Appendix II scenarios also ask vendors to show how build is imported from one environment into another and how environments are synchronized. [[src:toolkit:AppendixII]] The toolkit's authors say scripts are laborious to write and best tailored to local practice, using the samples as a starting point. [[src:toolkit:1Useofth]] It dates from 2013, so treat the scenarios as models for your own scripts, not as a checklist.",
+    "For an upgrade, list what the release touches (labels, interfaces, rules, reports) and retest those paths with the real devices and downstream users."
+   ],
+   "callout": "Weak evidence: the archive lists upgrade change management and regression testing as in scope, but no deck covers them. The decks name unit, integration and parallel testing and go-live with back-out as stages, and none shows an actual test script. [[src:cat:K2]] Everything above about test scope comes from a few single-site reports.",
+   "keep": "Test the paths other people and devices depend on, in an environment that matches production, using scenarios written from your own workflow."
+  },
+  {
+   "id": "usability",
+   "h": "Usability: test with the people who do the work",
+   "paras": [
+    "A change can pass every technical test and still slow people down or push them toward workarounds. A 2017 survey of 259 LIS users gave a mean usability score of 59.7, below the benchmark of 68. [[src:jpi:29114434]] The authors note that poor usability can lead to user error and workarounds. [[src:jpi:29114434]] Printing labels and receiving a specimen were among the easiest tasks. Ad hoc reports, copying results to other recipients and QC reports were among the hardest. [[src:jpi:29114434]]",
+    "The survey did not test upgrades, and its software is dated. What it supports is a habit. Include the people who print, scan and relabel in your testing, and watch for new workarounds after go-live. The toolkit makes a similar point about site visits: sit with technologists and count the clicks and wasted steps. [[src:toolkit:1Useofth]] A growing pile of workarounds may be a sign that validation missed something."
+   ],
+   "callout": "The survey measured perception in 2017, not errors. It cannot tell you how much usability testing a given change needs.",
+   "keep": "Include the people who print, scan and relabel in testing, and treat new workarounds after go-live as a signal."
+  },
+  {
+   "id": "migration",
+   "h": "Migration and data conversion: what one site found",
+   "paras": [
+    "Migration is validation of data, and the scope rule applies again. One site reconciled migrated pathology data against its legacy systems and found 214 of 221 reports concordant (96.8%) once autopsy and supplemental reports, first left out, were added. [[src:jpi:40786003]] Its first test set concentrated on high-volume chemistry-type tests, so it missed pathology results. Patients referred in who never received a local record number were also missed in the main migration. [[src:jpi:40786003]] The site ran separate validation projects for the main record and for the archive. [[src:jpi:40786003]]",
+    "A teaching deck on retiring an LIS, as summarized in the course catalog, adds two points. Checking migrated data by sampling is not the same as user acceptance testing. Timestamped amendments and addenda are also hard to carry into an archive. [[src:cat:K2]]",
+    "Whatever you migrate, the retention periods above still apply, including verification records kept for as long as the system is in use. [[src:reg:cfr42-1105]]"
+   ],
+   "callout": "This rests on one academic department's 2025 experience and a catalog summary of one deck. Conversion-depth rules of thumb quoted by speakers are unverified, and no comparative or multi-site migration data was found in the sources reviewed.",
+   "keep": "Define the migration test set from the full range of data you hold, not the highest-volume tests, and keep your verification records."
+  },
+  {
+   "id": "ownership",
+   "h": "Approval, rollback, communication and documentation",
+   "paras": [
+    "Approval. For a change to a written laboratory procedure, CLIA is clear: the current laboratory director must approve, sign and date it before use. [[src:reg:cfr42-1251]] For an LIS change itself, the CLIA sections reviewed name no approving body. One site used an executive committee with pathology, hospital informatics and administration that decided what was go-live critical and what could wait. [[src:jpi:26955505]] That is single-site practice. Decide in advance who can stop a release, and make sure the laboratory director is told.",
+    "Rollback. Plan it before the change, not during the incident. The decks name back-out as a stage, but none shows a cutover plan. [[src:cat:K2]] A workable plan states what is restored, what happens to orders and results created since the change, who decides, and how long you can wait; that list is our suggestion, not taken from a source. The sources reviewed describe no rollback. One site instead, unable to fix everything before go-live, bridged known defects with temporary measures and disabled a default quality-control rule that was blocking sign-out. [[src:jpi:40786003]]",
+    "Communication. Downstream teams are part of the change. At one site, ordering workflows were built by other teams with no initial consultation with the laboratory. An analyst used the wrong version of the shared specimen list, and neither ordering staff nor laboratory staff knew the other's interface. [[src:jpi:40786003]] A test code request process that asks about downstream and cross-domain data impact is one governance answer from a teaching deck, as summarized in the catalog. [[src:cat:K2]] Tell instrument areas and collection sites what will look different before it does.",
+    "Documentation. Record what changed, who approved it, what you tested, what you saw and which defects remain open. Procedure changes need dated director approval. [[src:reg:cfr42-1251]] At one site the workflows kept changing until go-live, so SOPs and training could not follow validated results, and bridging SOPs were written on the fly. [[src:jpi:40786003]]",
+    "Back to the case. A label scenario run against the sorter in a test system that matched production could well have found the problem. A laboratory reader of the release notes might have flagged labels as high risk, and a rollback plan with a named decision-maker could have shortened Monday. These are judgments about a synthetic case, not findings."
+   ],
+   "callout": "Rollback, communication and change-board design are not specified in the CLIA sections reviewed. They rest on a few single-site reports and one teaching deck. Treat the steps above as a starting point for your own policy, and check them against your accreditor's checklist.",
+   "keep": "Name who approves, who can stop a release, how you would roll back, who must be told, and where the record is kept, before the change."
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "stem": "A laboratory introduces an unmodified, FDA-cleared analyzer. Under CLIA, what must it do before reporting patient results?",
+   "options": {
+    "A": "Establish its own performance specifications for the whole system, as it would for an in-house method",
+    "B": "Run the system in parallel with its previous method for a set period and document the agreement reached",
+    "C": "Obtain written certification from the interface vendor that the system works with its own LIS",
+    "D": "Confirm it can reach performance comparable to the manufacturer's and check reference intervals fit"
+   },
+   "answer": "D",
+   "explanation": "Verification for an unmodified cleared system means showing comparable performance to the manufacturer's and checking that its reference intervals suit the laboratory's patients. [[src:reg:cfr42-1253]] Establishing its own specifications is the route for modified, in-house or non-cleared systems. The text reviewed sets no fixed parallel run and no vendor certification requirement.",
+   "back": "terms",
+   "topic": "Verification under CLIA"
+  },
+  {
+   "id": "q2",
+   "stem": "Which statement about CLIA and LIS change control is most accurate?",
+   "options": {
+    "A": "CLIA prescribes a standard change-control form to be completed for each LIS upgrade before go-live",
+    "B": "CLIA requires accurate, timely data flow and director-approved procedure changes, not an LIS method",
+    "C": "CLIA requires parallel testing of each LIS upgrade before release into the production environment",
+    "D": "CLIA sets a minimum notice period for telling downstream areas about an LIS upgrade in advance"
+   },
+   "answer": "B",
+   "explanation": "The sections reviewed require systems that move results accurately and on time from entry to final report, and director approval of procedure changes. [[src:reg:cfr42-1291]] [[src:reg:cfr42-1251]] They do not describe an upgrade form, mandatory parallel testing or a notice period. Those details come from accreditors and local policy, which is why the callout asks you to separate regulation from practice.",
+   "back": "clia-lis",
+   "topic": "What CLIA leaves out"
+  },
+  {
+   "id": "q3",
+   "stem": "A site's dry run passed more than 99% of workflow steps, yet go-live produced many ordering problems. What is the best explanation?",
+   "options": {
+    "A": "A 99% pass rate is too low to support go-live, and a stricter threshold would have exposed the problems",
+    "B": "The vendor's own testing should have covered the order paths, which made the laboratory's dry run redundant",
+    "C": "Order paths built by other teams and the order-to-test interface sat outside what the dry run exercised",
+    "D": "Consecutive cases from one typical workday were too few to reveal the rarer failures in live operation"
+   },
+   "answer": "C",
+   "explanation": "The site placed orders through the LIS's own requisition entry function, so ordering from other modules and the order-to-test interface were never tested. [[src:jpi:40786003]] The pass rate describes only what was tested, so a stricter threshold would not have helped. Vendor testing did not cover the laboratory's workflow, which is the weakness the case shows, and the source does not blame sample size.",
+   "back": "test-plans",
+   "topic": "Test scope"
+  },
+  {
+   "id": "q4",
+   "stem": "Under CLIA, who must approve, sign and date a change to a written laboratory procedure before it is used?",
+   "options": {
+    "A": "The current laboratory director, who signs and dates the change before the procedure goes into use",
+    "B": "The hospital IT change board, acting as the institution's approving body for changes to its systems",
+    "C": "The LIS analyst who built the change, after documenting what was tested and what the results were",
+    "D": "The laboratory's accrediting body, through its review of the procedure against the checklist at inspection"
+   },
+   "answer": "A",
+   "explanation": "CLIA requires procedures and changes to them to be approved, signed and dated by the current laboratory director before use. [[src:reg:cfr42-1251]] The director may delegate duties but stays responsible. [[src:reg:cfr42-1445]] An IT change board is local practice and does not replace this approval.",
+   "back": "ownership",
+   "topic": "Who approves"
+  },
+  {
+   "id": "q5",
+   "stem": "The API LIS Toolkit's scripted scenarios were written for vendor selection. How does the toolkit say scripts are best developed?",
+   "options": {
+    "A": "Reused unchanged from the appendix, so that every laboratory tests in exactly the same way",
+    "B": "Tailored to local practice, using the sample scenarios as a starting point and a model",
+    "C": "Written by each vendor and handed to the laboratory ahead of its product demonstration",
+    "D": "Limited to one scenario per laboratory section, to keep the effort of writing them manageable"
+   },
+   "answer": "B",
+   "explanation": "The toolkit says scripts are laborious to write and are best tailored to local practice, using the appendix scenarios as a starting point. [[src:toolkit:1Useofth]] Vendor-written scripts would reverse the idea of laboratory-controlled testing. The toolkit dates from 2013 and is a selection aid, so using it for change testing is an adaptation.",
+   "back": "test-plans",
+   "topic": "Scenario scripts"
+  },
+  {
+   "id": "q6",
+   "stem": "A site's first migration test set focused on high-volume chemistry-type results. What did this miss?",
+   "options": {
+    "A": "Pathology results, since autopsy and supplemental reports were not captured by the first plan",
+    "B": "Billing and financial data, since the first plan covered only clinical results from the legacy system",
+    "C": "Archived microbiology cultures, since the first plan excluded records older than the legacy system",
+    "D": "Patients registered in the new system, since the first plan matched records on legacy accession numbers"
+   },
+   "answer": "A",
+   "explanation": "One site found that its test set, built around high-volume tests, missed pathology results, and that autopsy and supplemental reports were not transferred at first. After the fix, 214 of 221 reports matched. [[src:jpi:40786003]] The sources do not support the other gaps listed.",
+   "back": "migration",
+   "topic": "Migration test sets"
+  },
+  {
+   "id": "q7",
+   "stem": "How long must a laboratory keep records of the performance specifications it verified or established for a test system?",
+   "options": {
+    "A": "At least 10 years from the last report, matching the period that applies to pathology reports",
+    "B": "Two years from the date the test system first went into use, after which they may be discarded",
+    "C": "Until the next accreditation inspection has reviewed them and the inspector has signed off",
+    "D": "For as long as the test system is in use, and for no less than 2 years in any case"
+   },
+   "answer": "D",
+   "explanation": "Performance-specification records must be kept for the period the laboratory uses the test system and no less than 2 years. [[src:reg:cfr42-1105]] The 10-year period applies to pathology reports, not to these records. Two years from first use, or an inspection-based endpoint, is not what the regulation text says.",
+   "back": "clia-lis",
+   "topic": "Record retention"
+  },
+  {
+   "id": "q8",
+   "stem": "A 2017 survey of 259 LIS users found a mean usability score of 59.7 against a benchmark of 68. What is the sound way to use this in change testing?",
+   "options": {
+    "A": "Treat it as evidence that an upgrade will lower usability, and plan extra testing time to match it",
+    "B": "Adopt the benchmark of 68 as the pass mark for the usability of each change you go on to validate",
+    "C": "Involve those who print, scan and relabel in testing, and watch for workarounds after go-live",
+    "D": "Skip separate usability checks, since users adapt to changes through workarounds over time anyway"
+   },
+   "answer": "C",
+   "explanation": "The survey supports a habit, not a pass mark: involve the people who do the work and watch for workarounds. [[src:jpi:29114434]] It measured perception in 2017 and did not study upgrades, so predicting lower usability or adopting 68 as a pass mark overreaches. Skipping usability checks contradicts the authors' note that poor usability can lead to error and workarounds.",
+   "back": "usability",
+   "topic": "Using usability data"
+  }
+ ],
+ "evidence": [
+  {
+   "src": "reg:cfr42-1253",
+   "supports": "Defines CLIA verification of performance specifications for unmodified cleared systems, establishment for modified or in-house systems, and the documentation duty."
+  },
+  {
+   "src": "reg:cfr42-1251",
+   "supports": "Requires director approval, signature and date for procedures and changes before use, and an inoperable-system procedure."
+  },
+  {
+   "src": "reg:cfr42-1291",
+   "supports": "Requires systems that move results accurately, reliably and on time from entry to the final report, including calculated and interfaced results."
+  },
+  {
+   "src": "reg:cfr42-1105",
+   "supports": "Sets retention periods for performance-specification records, procedures and pathology reports."
+  },
+  {
+   "src": "reg:cfr42-1445",
+   "supports": "Places overall responsibility with the laboratory director, including when duties are delegated, and reporting only when the system functions properly."
+  },
+  {
+   "src": "spec:ABPath#002",
+   "supports": "Shows the pathology board lists change control, non-conformances, FMEA and root cause analysis as management topics, without giving method."
+  },
+  {
+   "src": "jpi:40786003",
+   "supports": "One site's 2025 experience of validation scope, dry-run results, migration reconciliation, ordering interface gaps and bridging measures."
+  },
+  {
+   "src": "jpi:26955505",
+   "supports": "One site's integrated testing of all orderables and resultables, post-go-live barcode scan errors despite heavy barcode testing, and an executive committee that decided what was go-live critical."
+  },
+  {
+   "src": "toolkit:1Useofth",
+   "supports": "Describes scripted scenarios, their cost and local tailoring, and the value of watching staff work and counting clicks."
+  },
+  {
+   "src": "toolkit:AppendixII",
+   "supports": "Gives example demo scenarios including importing build between environments and environment synchronization."
+  },
+  {
+   "src": "jpi:29114434",
+   "supports": "Reports a 2017 survey of LIS usability with a mean score of 59.7 against a benchmark of 68, and the easiest and hardest tasks."
+  },
+  {
+   "src": "cat:K2",
+   "supports": "Records that upgrade change management, test scripts and cutover plans are largely absent from the archive, and summarizes teaching on archive validation and change requests."
+  }
+ ],
+ "handout": {
+  "points": [
+   "CLIA verification means showing an unmodified cleared test system performs comparably to the manufacturer's claims and checking reference intervals; establishment applies to modified or in-house systems.",
+   "LIS validation is a practice term: does the configured system do what your laboratory needs, tested against your own workflow.",
+   "CLIA requires accurate, reliable, timely data flow from entry to final report, but it does not lay out how to change-control an LIS.",
+   "Procedure changes need dated approval by the current laboratory director before use.",
+   "Keep performance-specification records as long as the system is in use and at least 2 years.",
+   "A high test pass rate means little if the tests missed a path, such as the order-to-test interface or an instrument that reads the label.",
+   "A test system that no longer matches production proves little.",
+   "Scripted scenarios from the API LIS Toolkit are models; write your own from local practice.",
+   "Migration test sets must cover all kinds of data, including narrative pathology results and referred-in patients.",
+   "Settle in advance who approves, who can stop a release, how rollback works and who is told."
+  ],
+  "checklist": [
+   "Read the release notes and list what the change touches: labels, interfaces, rules, reports.",
+   "Confirm the test environment matches production before you rely on it.",
+   "Run scenarios with the real instruments, scanners and printers that depend on the change.",
+   "Ask downstream areas and collection sites what they need to see before go-live.",
+   "Get dated approval from the laboratory director for any procedure change.",
+   "Write down the rollback steps, the person who decides and what happens to data created after the change.",
+   "Notify affected areas and downtime staff before the change.",
+   "File test results, approvals and open defects where an inspector can find them."
+  ]
+ },
+ "scene": "gates",
+ "code": "lis.5",
+ "topic": "Validation and change control",
+ "mtype": "skill",
+ "domain_name": "Laboratory Information Systems"
+}

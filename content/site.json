@@ -1,0 +1,137 @@
+{
+ "headline": "Learn laboratory information systems <em>from the problems up.</em>",
+ "lede": "Real situations first. Then the evidence behind every statement, and an honest note on what is still unknown.",
+ "description": "A source-bound course on laboratory information systems for pathologists, informaticians and laboratory leaders. Prototype.",
+ "role_heading": "Where are you starting?",
+ "role_lede": "The same evidence serves different jobs. Choose the closest to yours and get a route with a button to start.",
+ "course_heading": "Three modules to test",
+ "course_lede": "Each takes about half an hour: a situation, the explainer, a few questions, and the sources.",
+ "how_heading": "A course that shows its work",
+ "how": [
+  [
+   "Problem first",
+   "Every module opens with a realistic situation and a decision. The explanation arrives when you need it."
+  ],
+  [
+   "Every claim has a source",
+   "Statements link to the regulation, paper or talk behind them, marked by how much weight it carries."
+  ],
+  [
+   "Honest about limits",
+   "Weak evidence, older material and unreviewed content are labelled. When the evidence has no answer, the course says so."
+  ]
+ ],
+ "tiers": {
+  "1": "Regulation or board specification",
+  "2": "Peer-reviewed paper",
+  "3": "Expert talk, toolkit or curriculum",
+  "4": "Project document",
+  "5": "Practice experience"
+ },
+ "ask_headline": "Ask the evidence",
+ "ask_lede": "Claude searches the whole library behind this course, writes a short answer in plain words, cites every claim to its source, and checks each citation. If the sources do not answer your question, it says so.",
+ "ask_caveat": "Answers are written by Claude only from the sources in the library and are checked against them, but they can still be wrong or out of date. Rules change: check current regulations before acting. Nothing here sees your laboratory. If the answer service is not running, you get a simple keyword search instead.",
+ "ask_examples": [
+  "How should a laboratory compare competing LIS vendors?",
+  "What must be verified before reporting patient results from a new system?",
+  "Why does middleware sit between instruments and the LIS?",
+  "What records must the laboratory keep about test reports?"
+ ],
+ "mine_lede": "Your progress, the sources you kept and a date to come back and retry the questions. Everything stays in this browser.",
+ "mine_note": "Nothing here is sent anywhere, and nothing reminds you: use Add to calendar to set your own reminder. Clearing your browser data erases this page, so export a copy if you want to keep it. A completion record is not a CME certificate.",
+ "footer": "API Academy prototype for the Laboratory Information Systems pilot. Content is a draft and has not yet been expert reviewed. Built from sources owned or openly licensed for this use; synthetic teaching cases only.",
+ "nodes": [
+  {
+   "id": "order",
+   "name": "Order",
+   "sub": "test requested",
+   "text": "A clinician requests a test. The order carries the patient, the test, the specimen type and who is asking. Mistakes here travel through every later step."
+  },
+  {
+   "id": "accession",
+   "name": "Accession",
+   "sub": "specimen identified",
+   "text": "The specimen receives a unique identifier and is linked to its order. Labels and barcodes make that link physical."
+  },
+  {
+   "id": "instrument",
+   "name": "Instrument",
+   "sub": "test performed",
+   "text": "Analyzers, scanners and other devices produce raw results or images, each speaking its own protocol."
+  },
+  {
+   "id": "middleware",
+   "name": "Middleware",
+   "sub": "rules and routing",
+   "text": "Software between instruments and the LIS. It applies rules, holds results for review and translates between systems."
+  },
+  {
+   "id": "lis",
+   "name": "LIS",
+   "sub": "system of record",
+   "text": "The laboratory information system holds orders, specimens, results and workflow for the laboratory."
+  },
+  {
+   "id": "verify",
+   "name": "Verify and release",
+   "sub": "the human check",
+   "text": "Results are reviewed, or released automatically under rules the laboratory defines and has validated."
+  },
+  {
+   "id": "ehr",
+   "name": "EHR",
+   "sub": "reaches the record",
+   "text": "Clinicians and, increasingly, patients see the result through the electronic health record and its portal."
+  }
+ ],
+ "roles": [
+  {
+   "id": "trainee",
+   "name": "Resident or fellow",
+   "route": "Begin with the first module to see how one result travels, then using the LIS and EHR as a pathologist. Validation can wait until you have touched a live system.",
+   "modules": [
+    "inside-the-lis",
+    "lis-ehr-as-pathologist"
+   ]
+  },
+  {
+   "id": "newprac",
+   "name": "Pathologist new to informatics",
+   "route": "Start with the first module for vocabulary and the picture of the whole system, then using the LIS and EHR day to day. Skim validation for what your lab owes its patients.",
+   "modules": [
+    "inside-the-lis",
+    "lis-ehr-as-pathologist",
+    "validate-and-change-control"
+   ]
+  },
+  {
+   "id": "informatician",
+   "name": "Working informatician",
+   "route": "Go straight to validation and change control, then use Ask to test the evidence against what you do. The first module is useful for teaching others.",
+   "modules": [
+    "validate-and-change-control",
+    "inside-the-lis"
+   ]
+  },
+  {
+   "id": "leader",
+   "name": "Laboratory leader",
+   "route": "Read validation and change control for what you are accountable for, and the first module to speak the same language as your team. Keep the sources for your next vendor conversation.",
+   "modules": [
+    "validate-and-change-control",
+    "inside-the-lis"
+   ]
+  },
+  {
+   "id": "problem",
+   "name": "I have a specific problem",
+   "route": "Use Ask first: it shows what the evidence supports. Then open the module closest to your situation.",
+   "modules": [
+    "inside-the-lis",
+    "lis-ehr-as-pathologist",
+    "validate-and-change-control"
+   ]
+  }
+ ],
+ "proto_note": "Prototype for testing. The three modules are drafts that no expert has reviewed yet, and the cases are synthetic."
+}

@@ -1,0 +1,117 @@
+{
+ "note": "Provisional display names (not yet approved by Omar; the card sort may change them). Legacy K-codes are aliases only; never shown to people.",
+ "domains": {
+  "K0": {
+   "slug": "start-here",
+   "name": "Start here",
+   "pillar": "start"
+  },
+  "K1": {
+   "slug": "infrastructure-security",
+   "name": "Infrastructure and Security",
+   "pillar": "systems"
+  },
+  "K2": {
+   "slug": "lis",
+   "name": "Laboratory Information Systems",
+   "pillar": "systems"
+  },
+  "K3": {
+   "slug": "orders-specimens-reports",
+   "name": "Orders, Specimens and Reports",
+   "pillar": "systems"
+  },
+  "K4": {
+   "slug": "standards-interoperability",
+   "name": "Standards and Interoperability",
+   "pillar": "systems"
+  },
+  "K5": {
+   "slug": "decision-support",
+   "name": "Decision Support",
+   "pillar": "systems"
+  },
+  "K6": {
+   "slug": "molecular-genomic-data",
+   "name": "Molecular and Genomic Data",
+   "pillar": "systems"
+  },
+  "K7": {
+   "slug": "data-platforms-analytics",
+   "name": "Data Platforms and Analytics",
+   "pillar": "data"
+  },
+  "K8": {
+   "slug": "statistics-programming",
+   "name": "Statistics and Programming",
+   "pillar": "data"
+  },
+  "K9": {
+   "slug": "research-public-health",
+   "name": "Research and Public Health",
+   "pillar": "data"
+  },
+  "K10": {
+   "slug": "digital-pathology",
+   "name": "Digital Pathology",
+   "pillar": "imaging-ai"
+  },
+  "K11": {
+   "slug": "ai-fundamentals",
+   "name": "AI Fundamentals",
+   "pillar": "imaging-ai"
+  },
+  "K12": {
+   "slug": "image-analysis",
+   "name": "Image Analysis",
+   "pillar": "imaging-ai"
+  },
+  "K13": {
+   "slug": "language-models-text",
+   "name": "Language Models and Text",
+   "pillar": "imaging-ai"
+  },
+  "K14": {
+   "slug": "ai-lifecycle",
+   "name": "AI Lifecycle",
+   "pillar": "imaging-ai"
+  },
+  "K15": {
+   "slug": "frontiers",
+   "name": "Frontiers",
+   "pillar": "imaging-ai"
+  },
+  "K16": {
+   "slug": "privacy-ethics-governance",
+   "name": "Privacy, Ethics and Governance",
+   "pillar": "governance"
+  },
+  "K17": {
+   "slug": "quality-safety-human-factors",
+   "name": "Quality, Safety and Human Factors",
+   "pillar": "governance"
+  },
+  "K18": {
+   "slug": "profession-leadership",
+   "name": "Profession and Leadership",
+   "pillar": "governance"
+  },
+  "K19": {
+   "slug": "lab-management-economics",
+   "name": "Laboratory Management and Economics",
+   "pillar": "governance"
+  },
+  "K20": {
+   "slug": "regulation-accreditation",
+   "name": "Regulation and Accreditation",
+   "pillar": "governance"
+  }
+ },
+ "pillars": {
+  "start": "Start here",
+  "systems": "Laboratory Systems",
+  "data": "Data and Methods",
+  "imaging-ai": "Imaging and AI",
+  "governance": "Governance and Leadership"
+ }
+}

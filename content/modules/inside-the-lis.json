@@ -1,0 +1,278 @@
+{
+ "slug": "inside-the-lis",
+ "order": 1,
+ "title": "Inside the LIS: follow one result from order to chart",
+ "duration": "30 minutes",
+ "level": "Introductory",
+ "paths": [
+  "Core",
+  "Specialist",
+  "Leader"
+ ],
+ "status": "Draft, pending expert review",
+ "summary": "Follow one potassium result from order to chart, find where it is waiting, and learn what the laboratory must record, report and keep.",
+ "case": {
+  "title": "The potassium that never came back",
+  "paragraphs": [
+   "At 13:20 a nurse at a medical day unit phones the laboratory. A patient on a loop diuretic had blood drawn at about 07:45, and the clinician wants the potassium before deciding on the next dose at 15:00. The result is not in the chart.",
+   "The nurse says the unit sent two tubes in one transport bag at 08:00: a lavender tube for a blood count and a green tube for chemistry. The blood count resulted at 09:10. Nothing has come back on the potassium, and nobody called the unit to say why.",
+   "You are the laboratory's on-call informatics resource. You have view access to the LIS order screen, the middleware queue, the interface monitor and the EHR results screen. The nurse reads you the accession number from the tube label.",
+   "The clinician is waiting and the patient is still in the unit. You have about 100 minutes, and the nurse adds that the patient is reporting muscle cramps."
+  ],
+  "decision": "Which stage do you check first, what would each possible finding tell you, and what do you do so that a trustworthy potassium reaches the clinician before 15:00?",
+  "note": "Synthetic teaching case written for this course."
+ },
+ "explainer": [
+  {
+   "id": "system-map",
+   "h": "The system map: six places a result can wait",
+   "paras": [
+    "Between the order and the screen a result passes six places: order entry, collection and accession, the analyzer, middleware, LIS verification, and the interface to the EHR display. Laboratories call the stretch before testing pre-analytic, the testing itself analytic, and everything after the result exists post-analytic.",
+    "Two roles help you read any order. The EHR order entry module usually acts as the order placer, which sends the request. The LIS usually acts as the order filler, which receives the order, fulfils it and returns the result [[src:jpi:34221632]]. That source describes anatomic and digital pathology, but the same split is a useful way to read a chemistry order.",
+    "The EHR is the clinician's main record, but the LIS remains the system of record for laboratory results, and the laboratory must make sure accurate copies reach the EHR [[src:toolkit:1Useofth]]. When the two disagree, start from the LIS.",
+    "Middleware is software between the instruments and the LIS. It can autoverify results, hold and flag results that fail a delta check or fall outside the instrument range, and monitor quality control [[src:jpi:36268082]]. The interface is the connection that carries messages from the LIS to the EHR."
+   ],
+   "callout": "The sources are single-site reports, a 2013 selection toolkit and federal regulation text. They describe functions, not one standard design, so your system may place a step differently from the map above.",
+   "keep": "Trace from the LIS record, which is the system of record, and work toward the stage where the status stops changing."
+  },
+  {
+   "id": "data-kinds",
+   "h": "Order, specimen, result and report are four different things",
+   "paras": [
+    "The order is the request: which test, for which patient, from whom, with what priority. It starts in the EHR and arrives in the LIS, where it can be cancelled or changed.",
+    "The specimen is the physical item and its identity. A selection toolkit expects the LIS to assign a unique, laboratory-defined accession number and to capture collection time and collector when the tube is scanned at collection [[src:toolkit:AppendixI-]]. CLIA requires the laboratory's record system to include positive identification of the specimen and the date and time it was received [[src:reg:cfr42-1283]].",
+    "The result is one value with its units, flags and status. The report is the communication that goes back to the clinician. Under CLIA a report must show positive patient identification, the name and address of the performing location, the report date, the test, the specimen source when appropriate, the result with units or interpretation, and information on specimens that were unacceptable [[src:reg:cfr42-1291]]. The laboratory's own reference intervals must be available to the person who ordered the test [[src:reg:cfr42-1291]].",
+    "The trip out and the trip back are separate transactions. One profile describes placer order management, which sends the order and keeps both systems in step, and report management, which returns reports and results [[src:jpi:34221632]]. An order can reach the laboratory perfectly well while the return trip fails."
+   ],
+   "keep": "Order, specimen, result and report each have their own status, so ask which one is stuck.",
+   "callout": "Order, specimen, result and report is a teaching frame used in this module. The sources describe each item but do not define these four as one standard model, and systems differ in how many statuses they keep."
+  },
+  {
+   "id": "order-collect",
+   "h": "Order entry, collection and accession",
+   "paras": [
+    "Tracing starts with whether the specimen exists in the laboratory's record. A selection toolkit lists capture of collection date and time and collector ID at the barcode scan, and tracking from collection through transport and testing [[src:toolkit:AppendixI-]]. It also lists rejection with automatic reorder and label regeneration, and recollect queues that keep the original collector's data [[src:toolkit:AppendixI-]].",
+    "Receipt is the next scan. CLIA requires the date and time of receipt, and the condition and disposition of unacceptable specimens, to be in the record system [[src:reg:cfr42-1283]]. A status of collected with no receipt time means the record holds no evidence that the tube arrived. It cannot tell you whether the tube is lost, still in a bag, or on a bench without a scan.",
+    "Orders can also change before collection. One site, during an Epic Beaker anatomic pathology go-live, reported that orders were automatically cancelled when a patient was discharged or after a default time, including perinatal autopsy orders, and it modified the built-in cancellation timers [[src:jpi:40786003]].",
+    "The accession number ties the pieces together. Quote it to the bench, to IT and to the vendor."
+   ],
+   "callout": "These sources describe what systems are expected to do. None gives rates of transport or receipt failure in routine chemistry, so do not assume how often this step is the cause.",
+   "keep": "Collected, received and resulted are three separate scans, and a gap between them shows which hand-off to chase."
+  },
+  {
+   "id": "analyzer-middleware",
+   "h": "Analyzer, middleware and rules: a hold is a decision waiting for a person",
+   "paras": [
+    "Once a tube is received and loaded, the analyzer measures it and sends the result toward the LIS, usually through middleware. Autoverification releases results without human review under predefined rules. Rules can use instrument error flags, hemolysis, icterus and lipemia indices, reference and measurable ranges, critical values and delta checks, and a badly designed rule can release a result that should have been held [[src:jpi:24843824]]. A delta check compares the result with the same patient's earlier result [[src:jpi:24843824]].",
+    "A held result waits for a person, so someone has to own the review queue. A missing number is not always a held result: one chemistry laboratory reported that when interference limits were exceeded, the system auto-released a text result such as hemolyzed in place of a number, and the test could be overridden only at the clinician's request [[src:jpi:24843824]].",
+    "Quality control gates the whole analyzer. CLIA requires control testing before patient testing resumes after a complete reagent change, major preventive maintenance or replacement of a critical part [[src:reg:cfr42-1256]]. A selection toolkit lists, as a requirement, that out-of-range QC or an exceeded QC time limit disables autoverification [[src:toolkit:AppendixI-]]. Together these suggest that after service a queue of unreleased results is plausible, but the sources do not say how often it happens or how a given site handles it.",
+    "Where a rule lives differs between sites. One site kept most autoverification rules in middleware, and its LIS only filed what middleware sent [[src:jpi:26955505]]."
+   ],
+   "callout": "This module does not teach how to design or validate autoverification rules. One chemistry paper describes its own validation steps, which followed a CLSI guideline, and the CLIA sections in the evidence set do not address autoverification. Published rates belong to the site that reported them: one chemistry laboratory reached 99.5 percent autoverification by 2013 [[src:jpi:24843824]].",
+   "keep": "Find the hold reason and who owns the queue before you touch the result."
+  },
+  {
+   "id": "verify-interface-display",
+   "h": "LIS verification, the interface and the screen",
+   "paras": [
+    "Verification is the last gate. A person or an autoverification rule marks the result final in the LIS, and the LIS then sends it through an interface to the EHR. A selection toolkit notes that results are translated into HL7 messages when they leave the LIS and reformatted again on the EHR side, which can introduce errors, so laboratories must check fidelity downstream [[src:toolkit:1Useofth]].",
+    "CLIA requires a manual or electronic system to ensure that results move accurately, reliably and on time from the point of data entry to the final report destination, including electronically transmitted results [[src:reg:cfr42-1291]].",
+    "Interfaces can fail without noise. One site reported that specimen locking, when another user was working in the same patient accession, caused interface errors that stopped autoverified results from posting. Staff saw it only through overdue-result lists, and reflex orders could be dropped. Interface batch jobs that resend the results and reflex orders were the fix [[src:jpi:26955505]].",
+    "A selection toolkit expects the LIS to show interface transactions with their errors, allow search by patient, keep processed and skipped transactions, and allow messages to be requeued or resent [[src:toolkit:AppendixI-]]. Posted is not always visible: one site reported sequencing results that users could not find in the EMR because they were not categorized under pathology in the result view tree [[src:jpi:40786003]]."
+   ],
+   "callout": "No source in this evidence set teaches message-level HL7 content or how to read an interface log in practice. Use your own system's documentation for those steps.",
+   "keep": "A verified result in the LIS that is missing in the EHR is an interface or display problem, and the LIS value is the one to trust."
+  },
+  {
+   "id": "keep-report",
+   "h": "What the laboratory must keep and report",
+   "paras": [
+    "The points in this section are regulation: CLIA, 42 CFR 493, as quoted in the public text. The toolkit functions in earlier sections are selection criteria written by a professional group. They describe expected functions and are not law.",
+    "Reports: the laboratory must alert the requester immediately when a result indicates an imminently life-threatening condition or a panic or alert value. When results cannot be reported within the laboratory's own established time frames, the laboratory must determine, based on urgency, whether the appropriate individuals need to be notified of the delay [[src:reg:cfr42-1291]]. When a reporting error is found, it must promptly notify the user, issue a corrected report promptly, and keep copies of both the original and the corrected report [[src:reg:cfr42-1291]].",
+    "Retention: records of QC and patient testing must be kept for at least 2 years. A copy of the original report, including preliminary and corrected reports, must be kept or retrievable for at least 2 years, and pathology test reports for at least 10 years [[src:reg:cfr42-1105]].",
+    "Procedures: the written procedure manual must describe the laboratory's system for entering and reporting results and what to do if a test system becomes inoperable. Procedures and changes to them must be approved, signed and dated by the director before use [[src:reg:cfr42-1251]]. Where applicable, a written description of what to do when a test system is inoperable is therefore required."
+   ],
+   "callout": "The CLIA text dates from 2003 with later amendments. State law, accreditor checklists and local policy may ask for more. The sections in the evidence set do not address autoverification governance or LIS validation, so do not read them as saying anything on those.",
+   "keep": "CLIA sets what must be recorded, reported, corrected and retained, and your laboratory must decide how it handles delayed results and test-system downtime."
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "stem": "The nurse says a hemoglobin from the same 07:44 draw resulted at 09:10, but the potassium has not. You can open the LIS, the middleware queue, the interface monitor and the EHR. What is the best first check?",
+   "options": {
+    "A": "Open the interface monitor and look for failed messages for this patient's potassium.",
+    "B": "Look up the potassium order in the LIS by accession number and read its status and times.",
+    "C": "Open the middleware queue and look for potassium results held for review on the analyzer.",
+    "D": "Open the EHR order record and confirm the potassium order was sent to the laboratory."
+   },
+   "answer": "B",
+   "explanation": "The selection toolkit expects the LIS to track a specimen from collection through transport and testing [[src:toolkit:AppendixI-]], and CLIA requires the record system to include the date and time of receipt [[src:reg:cfr42-1283]]. So one lookup in the LIS should show which hand-off to chase next, although how much each system records varies. Opening the interface, middleware or EHR first assumes a stage without evidence, and re-ordering would create a second accession that hides the trail. The hemoglobin shows one tube arrived, not the chemistry tube.",
+   "back": "system-map",
+   "topic": "Choosing the first check"
+  },
+  {
+   "id": "q2",
+   "stem": "The LIS shows the potassium as collected at 07:44 with a collector ID. There is no receipt time. The blood count tube from the same draw shows received at 08:41. What is the most reasonable reading and next step?",
+   "options": {
+    "A": "The result is waiting in middleware for review, so ask the bench technologist to release the held result.",
+    "B": "The result was verified but the interface failed, so ask the interface team to resend the message.",
+    "C": "The EHR is displaying the result under another tab, so ask the nurse to check the chart again.",
+    "D": "The laboratory has no record of receipt, so look for the physical tube and recollect if missing."
+   },
+   "answer": "D",
+   "explanation": "Collection scan without a receipt time means the record has no evidence the tube reached the laboratory [[src:reg:cfr42-1283]]. The three other options all describe stages that come after receipt, where a result would already exist. The record cannot tell a lost tube from a received but unscanned one, so the physical search settles it. The selection toolkit expects recollect queues that keep the original collector's data [[src:toolkit:AppendixI-]].",
+   "back": "order-collect",
+   "topic": "Collected but not received"
+  },
+  {
+   "id": "q3",
+   "stem": "Suppose instead the LIS shows the potassium received at 08:20 and in process, and the middleware shows the result held because it failed a delta check against the patient's potassium from last week. What does the hold mean and what is the right action?",
+   "options": {
+    "A": "The hold worked as designed; a technologist reviews result and specimen, repeats if needed, then releases or rejects it.",
+    "B": "The analyzer is malfunctioning; testing on it should stop until a service engineer has checked its performance and QC.",
+    "C": "The delta failure suggests a wrong-patient error; the result should be deleted and the patient should be redrawn immediately.",
+    "D": "The potassium is a critical value; the system has already phoned the clinician, so no further action is needed here."
+   },
+   "answer": "A",
+   "explanation": "Middleware can hold results that fail a delta check or fall outside defined limits [[src:jpi:36268082]]. The delta check compares the result with the same patient's earlier result [[src:jpi:24843824]]. Real change in the patient is possible, so a failure is a reason for review, not proof of an error; that last step is reasoning, not a quoted rule. The hold is working as designed, and the delay comes from nobody having reviewed it. Deleting the result or stopping the analyzer assumes a cause the hold does not establish.",
+   "back": "analyzer-middleware",
+   "topic": "Reading a middleware hold"
+  },
+  {
+   "id": "q4",
+   "stem": "Several potassium results from the same chemistry analyzer have been waiting since 09:00. They are received in the LIS, none has autoverified, and the analyzer was serviced overnight. Which explanation fits best?",
+   "options": {
+    "A": "The LIS-to-EHR interface is down, so verified potassium results are not reaching the clinician's chart.",
+    "B": "Potassium is excluded from autoverification, so each potassium result waits for manual review.",
+    "C": "QC has not been accepted since maintenance, so results are held or autoverification is off.",
+    "D": "The LIS lost the analyzer's test codes during service, so results cannot be matched to orders."
+   },
+   "answer": "C",
+   "explanation": "CLIA requires control testing before patient testing resumes after major preventive maintenance or replacement of a critical part [[src:reg:cfr42-1256]]. The selection toolkit lists, as a requirement, that out-of-range QC disables autoverification, though how a given site holds results varies [[src:toolkit:AppendixI-]]. Results received but not released point to the stage before the interface, and the interface would only matter after verification. No source supports the claim that potassium is excluded from autoverification.",
+   "back": "analyzer-middleware",
+   "topic": "QC after maintenance"
+  },
+  {
+   "id": "q5",
+   "stem": "Now suppose the potassium was verified in the LIS at 11:02 and appears in LIS result inquiry. The EHR shows nothing, and the interface monitor shows an error on that message. What is the best course?",
+   "options": {
+    "A": "Give the clinician the verified LIS value with identification, then correct and resend the failed message and check for others.",
+    "B": "Wait for the EHR to catch up, since interface messages that have failed are retried by the interface engine on its own schedule.",
+    "C": "Ask a technologist to un-verify and re-verify the result so that a new message is generated and sent to the EHR again.",
+    "D": "Ask the nurse to read the value from LIS result inquiry and type it into the EHR so that the chart is complete for the clinician."
+   },
+   "answer": "A",
+   "explanation": "The LIS is the system of record, so its verified value is the one to trust [[src:toolkit:1Useofth]]. The patient still needs the value, and CLIA requires the laboratory to determine, by urgency, whether to notify the appropriate individuals of delayed results [[src:reg:cfr42-1291]]. Giving the LIS value over the phone is good practice, not a CLIA rule. One site found that an interface error silently stopped results from posting and was noticed through overdue-result reports, so look for others [[src:jpi:26955505]]. Waiting leaves the clinician without the value, manual re-keying adds a transcription risk, and re-verifying can create a confusing report history.",
+   "back": "verify-interface-display",
+   "topic": "Verified result missing in the EHR"
+  },
+  {
+   "id": "q6",
+   "stem": "Which statement correctly separates the four kinds of data in this case?",
+   "options": {
+    "A": "The order is the request and the specimen is the tube; the result is a value and the report is the same value kept in the LIS archive.",
+    "B": "The order is the request and the specimen is the tube; the result and report are one record, and reference intervals belong to the order.",
+    "C": "The order is the request and the specimen is the tube; the result is a value and the accession number is assigned after the report is issued to the clinician.",
+    "D": "The order is the request and the specimen is the tube with its own identity; the result is a value and the report goes back to the clinician."
+   },
+   "answer": "D",
+   "explanation": "The CLIA report must carry positive patient identification and the performing location [[src:reg:cfr42-1291]]. Reference intervals must be made available to the orderer, which does not make them part of the order or the result. The specimen needs its own identification and receipt time in the record [[src:reg:cfr42-1283]]. Order placement and report return are separate transactions [[src:jpi:34221632]], which is why each can be in a different state. The accession number is assigned much earlier than the report, so a report-time assignment is wrong.",
+   "back": "data-kinds",
+   "topic": "Order, specimen, result, report"
+  },
+  {
+   "id": "q7",
+   "stem": "Next week the laboratory finds that a verified potassium was reported on the wrong patient's tube. What must it do under CLIA?",
+   "options": {
+    "A": "Notify the requester promptly, issue a corrected report, and keep the original for 10 years as pathology test reports require.",
+    "B": "Replace the original report so one version exists, and notify the clinician with the next routine report.",
+    "C": "Notify the requester promptly, issue a corrected report promptly, and keep copies of both original and corrected reports.",
+    "D": "Notify the requester if the corrected value crosses a critical limit, and keep the corrected report as the record."
+   },
+   "answer": "C",
+   "explanation": "CLIA requires prompt notification, a prompt corrected report, and duplicates of both the original and corrected report [[src:reg:cfr42-1291]]. The 10-year minimum applies to pathology test reports. Copies of other original reports, including corrected ones, must be kept or retrievable for at least 2 years [[src:reg:cfr42-1105]]. The rule contains no critical-limit threshold for notifying about an error.",
+   "back": "keep-report",
+   "topic": "Corrected reports and retention"
+  }
+ ],
+ "evidence": [
+  {
+   "src": "reg:cfr42-1283",
+   "supports": "What the record system must hold: specimen identification, receipt date and time, unacceptable specimens and testing personnel."
+  },
+  {
+   "src": "reg:cfr42-1291",
+   "supports": "What a report must contain, how results must reach their destination, delayed-result notification and corrected reports."
+  },
+  {
+   "src": "reg:cfr42-1105",
+   "supports": "Minimum retention periods for records, original and corrected reports and pathology reports."
+  },
+  {
+   "src": "reg:cfr42-1251",
+   "supports": "The procedure manual content, including result reporting and what to do when a test system is inoperable."
+  },
+  {
+   "src": "reg:cfr42-1256",
+   "supports": "Control testing before patient testing resumes after reagent change or major maintenance."
+  },
+  {
+   "src": "toolkit:1Useofth",
+   "supports": "The LIS as system of record and the risk of errors when results are translated into HL7 and reformatted in the EHR."
+  },
+  {
+   "src": "toolkit:AppendixI-",
+   "supports": "Expected LIS functions for collection tracking, recollect, QC gating of autoverification and interface monitoring."
+  },
+  {
+   "src": "jpi:34221632",
+   "supports": "Order placer and order filler roles and the separate order and report transactions."
+  },
+  {
+   "src": "jpi:36268082",
+   "supports": "What middleware can do: autoverify, hold failed results and monitor QC."
+  },
+  {
+   "src": "jpi:24843824",
+   "supports": "Autoverification inputs, delta checks, interference handling and one site's autoverification rate."
+  },
+  {
+   "src": "jpi:26955505",
+   "supports": "One site's rule placement in middleware and an interface failure from record locking that was found only through overdue lists."
+  },
+  {
+   "src": "jpi:40786003",
+   "supports": "One site's order auto-cancel timers and results filed where clinicians did not expect them."
+  }
+ ],
+ "handout": {
+  "points": [
+   "A result passes six places: order entry, collection and accession, analyzer, middleware, LIS verification, and the interface to the EHR display.",
+   "The EHR order module usually places the order and the LIS fills it. The LIS remains the system of record for lab results.",
+   "Order, specimen, result and report are four kinds of data, each with its own status.",
+   "Collected, received and resulted are separate scans. A gap between them shows which hand-off to chase.",
+   "The accession number is the key to quote when you ask anyone where a specimen is.",
+   "Middleware can autoverify, hold results that fail delta checks or limits, and monitor QC. A hold waits for a person.",
+   "After maintenance or a reagent change, controls must pass before patient testing resumes, so a queue can be expected.",
+   "Interfaces can fail quietly (one site found out through overdue-result reports), and a posted result may still be filed where users do not look.",
+   "CLIA requires prompt corrected reports, with both the original and corrected copies kept.",
+   "CLIA requires the lab to determine, by urgency, whether to notify about delayed results, and to describe in its procedure manual what to do if a test system is inoperable."
+  ],
+  "checklist": [
+   "Get the accession number and look up the order status in the LIS first.",
+   "Read the collection time and the receipt time before opening any other system.",
+   "If the tube was never received, search for the physical tube and request a recollect when needed.",
+   "If it is in process, find the middleware hold reason and who owns the review queue.",
+   "Check whether QC was accepted after any recent maintenance or reagent change.",
+   "If it is verified in the LIS but missing in the EHR, check the interface monitor and give the clinician the LIS value with identification.",
+   "Document what you found and what you told the clinician.",
+   "Look for other results stuck at the same stage before closing the problem."
+  ]
+ },
+ "scene": "converge",
+ "code": "lis.1",
+ "topic": "Laboratory information system fundamentals",
+ "mtype": "concept",
+ "domain_name": "Laboratory Information Systems"
+}

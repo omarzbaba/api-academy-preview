@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topic map | API Academy</title><meta name="description" content="Every topic in the academy by chapter, level and owner. Claim the topics you want to build or review."><meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a1228" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23001b54%27/%3E%3Cpath d=%27M7 8v16M11 8v16M14 8v16M19 8v16M22 8v16M25 8v16%27 stroke=%27%239e191d%27 stroke-width=%271.6%27/%3E%3C/svg%3E"><link rel="stylesheet" href="assets/site.css?v=1795970282"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="brand" href="index.html" aria-label="API Academy home"><img src="assets/api-logo.png" alt="Association for Pathology Informatics" width="60" height="36"><span>Academy</span></a>
+<nav aria-label="Primary"><a href="index.html#course">Course</a><a href="dashboard.html" aria-current="page">Topic map</a><a href="ask.html">Ask</a><a href="mine.html">My learning</a>
+<button class="theme" id="theme" type="button" aria-label="Switch light or dark appearance"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button></nav></header><main id="main"><section class="dash"><div class="wrap">
+<div class="dash-head"><h1 class="display" style="font-size:clamp(2rem,4.4vw,3.4rem)">Topic map</h1><p class="lede">Every module in the academy, grouped by chapter. Pick the ones you want to write or review. The map shows who has what.</p></div>
+<div class="dash-stats" id="stats" aria-live="polite"></div>
+<div class="dash-user" id="user"></div>
+<div class="dash-controls" role="region" aria-label="Filters">
+ <div class="ctl"><span class="label">Color by</span><div class="seg" id="colorby" role="group" aria-label="Color by"></div></div>
+ <div class="ctl"><span class="label">Type</span><div class="seg" id="f-type" role="group" aria-label="Module type"></div></div>
+ <div class="ctl"><span class="label">Level</span><div class="seg" id="f-level" role="group" aria-label="Level"></div></div>
+ <div class="ctl"><span class="label">Path</span><div class="seg" id="f-path" role="group" aria-label="Path"></div></div>
+ <div class="ctl"><span class="label">Status</span><div class="seg" id="f-status" role="group" aria-label="Status"></div></div>
+ <div class="ctl"><label class="label" for="q">Search</label><input id="q" type="search" placeholder="Topic or unit"></div>
+ <div class="ctl check"><label><input type="checkbox" id="f-open"> Open topics only</label><label><input type="checkbox" id="f-mine"> My topics only</label></div>
+</div>
+<div class="legend" id="legend" aria-label="Legend"></div>
+<div class="view-tabs" role="tablist" aria-label="View"><button class="tab" role="tab" id="v-map" aria-selected="true" type="button">Map</button><button class="tab" role="tab" id="v-list" aria-selected="false" type="button">List</button></div>
+<div id="map"></div><div id="list" hidden></div>
+</div></section>
+<dialog class="drawer dash-drawer" id="drawer" aria-labelledby="drawer-title"></dialog></main><footer class="foot"><div class="wrap"><p>API Academy prototype for the Laboratory Information Systems pilot. Content is a draft and has not yet been expert reviewed. Built from sources owned or openly licensed for this use; synthetic teaching cases only.</p><div class="bars" aria-hidden="true" id="footbars"></div></div></footer>
+<script src="assets/topics.js?v=1795970282"></script><script src="assets/data.js?v=1795970282"></script><script src="assets/dashboard.js?v=1795970282"></script></body></html>

@@ -1,0 +1,292 @@
+{
+ "slug": "lis-ehr-as-pathologist",
+ "order": 2,
+ "title": "Using the LIS and EHR as a pathologist",
+ "duration": "25 minutes",
+ "level": "Introductory",
+ "paths": [
+  "Core",
+  "Specialist"
+ ],
+ "status": "Draft, pending expert review",
+ "summary": "Learn what is stored as data and what is a document, how the LIS and EHR exchange results, how to confirm the right patient and find prior results, and how reports reach the record, with the limits of the evidence stated plainly.",
+ "case": {
+  "title": "The scanned outside report",
+  "paragraphs": [
+   "You are the pathologist on the consult service. A set of outside slides has arrived for a woman in her sixties, with a request for a second opinion on a thyroid nodule biopsy.",
+   "In the chart, the only outside material is a scanned PDF labelled \"outside records\". It is a single report from another laboratory. The patient name on the scan is spelled with a hyphen that your registration record does not have. The date of birth matches. There is no outside medical record number.",
+   "You also want to know whether your own institution ever examined this patient. A search of the current chart shows a clinical chemistry result from last year and nothing from anatomic pathology. A technologist mentions that the department changed laboratory systems a few years ago.",
+   "The clinician is waiting for your consult report, and you want your final report to arrive in the chart cleanly."
+  ],
+  "decision": "Before you rely on the scanned report and the prior results you can see, what do you need to confirm, and where else should you look?",
+  "note": "Synthetic teaching case written for this course."
+ },
+ "explainer": [
+  {
+   "id": "data-vs-documents",
+   "h": "What is data and what is a document",
+   "paras": [
+    "Discrete data sits in fields that a system can sort, flag and trend. A document or an image is stored as a whole. You can read it, but the system cannot calculate on it. A consult chart usually holds both.",
+    "Clinical pathology results are typically high-volume and discrete, and they appear in a results grid. Anatomic pathology work is pathologist-driven and text-heavy, and it displays differently in the EHR [[src:deck:2024_202405]]. One case study states that anatomic results typically reach the chart as narrative text, which makes them harder to validate, flag and trend than clinical values. It adds that surgical pathology has no standard terminology on which to build discrete diagnoses [[src:deck:2024_202434]].",
+    "A scanned outside report is a third kind of content: a picture of a document. A 2013 list of LIS functions used for system selection includes scanning in paper documents from other entities, and marking a case as corrected or carrying an addendum after sign-out [[src:toolkit:AppendixI-]]. That list shows what laboratories wanted, not what your system does.",
+    "Unless you know that your system extracts data from scans, assume the contents of a scanned report are not searchable and not flagged. You have to read it."
+   ],
+   "callout": "Evidence is thin for this topic. The sources are mostly single-site reports, a 2013 requirements list and regulation text. None is a tutorial on using the LIS and EHR as a pathologist. This module is therefore short, and the last section lists what it cannot yet tell you.",
+   "keep": "Discrete results can be trended and flagged; narrative reports and scanned documents have to be read."
+  },
+  {
+   "id": "lis-ehr-link",
+   "h": "How the LIS and EHR relate",
+   "paras": [
+    "The LIS runs the laboratory work. The EHR is the clinician's record. A 2013 selection toolkit calls the LIS the system of record for laboratory results, with copies sent to the EHR, patient portals and data warehouses [[src:toolkit:1Useofth]].",
+    "Copies can differ from the original. The same toolkit says results are translated into HL7 messages when they leave the LIS and reformatted again in the EHR, and that the second step can introduce errors, so laboratories need to check fidelity [[src:toolkit:1Useofth]]. If a chart value looks wrong, the LIS version is the one to compare against.",
+    "A 2021 interoperability guideline describes the usual roles. The EHR order entry acts as the order placer, and the AP-LIS acts as the order filler. Two exchanges keep them in step. One passes the order and any later updates to the laboratory. The other returns reports, results and references to digital assets such as images [[src:jpi:34221632]].",
+    "The same guideline notes that AP-LIS products are becoming modules of larger EHR systems and that implementations vary widely [[src:jpi:34221632]]. Your LIS may be a separate product or part of the EHR. Ask your informatics team which you have."
+   ],
+   "callout": "Limit: the sources describe these exchanges in general terms. None shows how a scanned outside document enters the chart or whether it is linked to the LIS case.",
+   "keep": "The LIS holds the laboratory's own record; the EHR holds a translated copy that can differ."
+  },
+  {
+   "id": "patient-id",
+   "h": "Confirming the right patient",
+   "paras": [
+    "Regulation sets a floor. Under the US CLIA rules, a test report must carry positive patient identification: either the patient's name and an identification number, or a unique patient identifier and an identification number [[src:reg:cfr42-1291]].",
+    "Misidentification is a real error source. A 2019 paper, in its background section, cites estimates of specimen identification errors in about 0.6 to 6 percent of cases, depending on the definition and phase studied, and cites one study in which incorrect specimen-to-patient linkage made up as much as 73 percent of process errors. It also cites a study in which barcode-enabled workflows reduced misidentification by 62 percent [[src:jpi:31463161]]. These figures come from earlier work that the paper cites, not from its own data.",
+    "Outside cases are harder because there may be no local record to match. A vendor presentation proposes giving consult cases a synthetic patient ID and passing demographics to the LIS so that an internal accession links to the images [[src:deck:2025_030]]. That is one vendor's design, not a standard. A single-site migration report shows the weakness from the other side. Referred-in patients without a local medical record number were missed by one data transfer, and discordant demographics led to improper or incomplete chart merging [[src:jpi:40786003]].",
+    "In practice, a name alone is weak evidence, and a spelling difference like the one in the case is a reason to stop. Confirm that more than the name matches, and follow your institution's identification policy."
+   ],
+   "callout": "The sources give no rule for how many identifiers must match or how to resolve a near-match. Use your local policy.",
+   "keep": "A near-match on name is not a match; confirm more than the name before using outside or prior results."
+  },
+  {
+   "id": "prior-results",
+   "h": "Finding prior results",
+   "paras": [
+    "Related results often sit in different places. Clinicians need AP and CP results viewed together, for example molecular with surgical pathology, and the two kinds of result display differently [[src:deck:2024_202405]].",
+    "Older results may not be where you look first. One academic department moved about 10 years of results into its new EHR for budget reasons and put older data into a separate archive. The archive needed its own data mapping, report templates and validation [[src:jpi:40786003]]. A tutorial on retiring an LIS says an archive is not an LIS and will not mirror the legacy design, and that users should be told what data is and is not there [[src:deck:2023_202342]]. A search that finds nothing therefore does not prove that nothing exists.",
+    "Searching report text can also be weak. In a 2017 report on one anatomic pathology implementation, free-text search of all cases over a wide time range was not well supported, and many pathologists kept relying on the old LIS to find older cases [[src:jpi:29387505]]. That is one site and one product version from 2017, and it may have changed.",
+    "A sensible order of search, offered as reasoning and not as a sourced standard, is to search the current chart, then ask whether a former LIS or archive exists, then ask the laboratory."
+   ],
+   "callout": "Unknown: no source tells a pathologist how to search for prior cases across the LIS, the EHR and an archive, or how scanned outside reports are retrieved.",
+   "keep": "No result in the current chart does not mean no prior result; ask about archives and former systems."
+  },
+  {
+   "id": "documentation-reports",
+   "h": "Documenting your work and getting the report to the record",
+   "paras": [
+    "CLIA requires a manual or electronic system that moves results and patient data accurately and on time from the point of entry to the final report destination. That includes calculated results, results sent electronically, and results received from outside referral laboratories, whether interfaced or manually transcribed [[src:reg:cfr42-1291]].",
+    "The same regulation lists what a report must show: patient identification, the location that did the testing, the report date, the test, the specimen source when relevant, the result with units or interpretation, and any information on specimen unacceptability [[src:reg:cfr42-1291]]. When a laboratory refers a specimen, it must not revise the testing laboratory's results or information related to their interpretation, must notify the orderer of the name and address of each laboratory location that did the test, and, where the testing laboratory sends its result directly to the orderer, must retain or be able to produce an exact duplicate of that report [[src:reg:cfr42-1291]]. That wording concerns referred testing. Whether it governs your consult workflow is a question for your compliance office.",
+    "If an error is found in a reported result, the laboratory must promptly notify the person who ordered the test, issue a corrected report, and keep copies of both the original and the corrected report [[src:reg:cfr42-1291]]. A 2013 requirements list asks for the ability to flag a case that was corrected or has an addendum after sign-out [[src:toolkit:AppendixI-]]. A tutorial on LIS archiving lists amendments and addenda among the pitfalls of legacy data [[src:deck:2023_202342]].",
+    "Preliminary content can reach the chart early. One site, reporting in 2017, kept paper and phone calls for frozen sections, citing among its reasons that the system would send preliminary text to the chart for any clinician to see, and also case locking that blocked simultaneous work on multiple parts [[src:jpi:29387505]].",
+    "What belongs in your own consult note is a practice question. As reasoning, record which outside material you reviewed and how you confirmed identity."
+   ],
+   "callout": "Regulation versus practice: the CLIA points are regulation. The guidance on what to put in a consult note is reasoning, because no source sets a documentation standard.",
+   "keep": "Corrections keep the original; the report must travel from entry to the chart accurately."
+  },
+  {
+   "id": "gaps",
+   "h": "What this module cannot yet tell you",
+   "paras": [
+    "The sources reviewed for this module do not cover the following, so the module does not teach them.",
+    "How a scanned outside report is stored, indexed or linked to a case in an EHR, and what a scan makes searchable.",
+    "A tested method for matching patient identity, including how patient matching and master patient indexes work from the pathologist's side.",
+    "How to search for prior cases across the LIS, the EHR and an archive in a current system.",
+    "What a consult note should contain, and any standard for documenting outside material.",
+    "How reports travel in practice: message content, interface monitoring, and what to do when a signed report does not appear in the chart.",
+    "Current systems. Most sources are single-site experience reports, a 2013 requirements toolkit, or short talk summaries, spanning 2013 to 2025. Many are tied to named products or versions, and most come from US or Canadian settings. They may not match your system.",
+    "Treat this module as a starting frame and ask your informatics team and compliance office for local rules."
+   ],
+   "callout": "A short module that says what it does not know is safer than a long one that guesses.",
+   "keep": "Where the sources are silent, follow local policy and ask your informatics team."
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "stem": "Compared with a clinical chemistry result, how does an anatomic pathology report typically reach the chart?",
+   "options": {
+    "A": "As coded fields that the EHR trends over time",
+    "B": "As a scanned image that the EHR indexes by name",
+    "C": "As narrative text that a clinician reads in full",
+    "D": "As a structured synopsis using standard diagnosis codes"
+   },
+   "answer": "C",
+   "explanation": "One case study states that anatomic results typically reach the chart as narrative text, and that surgical pathology lacks a standard terminology for discrete diagnoses [[src:deck:2024_202434]]. Coded, trendable fields are the pattern for high-volume clinical results, so that choice describes the wrong kind of result. The same lack of standard terminology is why a coded synopsis is not the usual route.",
+   "back": "data-vs-documents",
+   "topic": "discrete data versus narrative text"
+  },
+  {
+   "id": "q2",
+   "stem": "Which statement best describes the relationship between the LIS and the EHR for laboratory results?",
+   "options": {
+    "A": "The LIS is the system of record; the EHR holds a translated copy",
+    "B": "The EHR is the system of record; the LIS holds a working copy for the bench",
+    "C": "Each system is authoritative for its own half of the result lifecycle",
+    "D": "Both hold identical copies, so reconciling them is rarely needed"
+   },
+   "answer": "A",
+   "explanation": "The 2013 selection toolkit calls the LIS the source of truth (system of record) and notes that results are translated into HL7 and reformatted again in the EHR, which can introduce errors [[src:toolkit:1Useofth]]. Assuming identical copies is the tempting mistake.",
+   "back": "lis-ehr-link",
+   "topic": "system of record"
+  },
+  {
+   "id": "q3",
+   "stem": "In the order placer and order filler model described in a 2021 interoperability guideline, which system usually acts as the order filler for a tissue examination?",
+   "options": {
+    "A": "The EHR's computerized entry module",
+    "B": "The voice-recognition dictation platform",
+    "C": "The hospital's HL7 interface engine",
+    "D": "The anatomic pathology laboratory system"
+   },
+   "answer": "D",
+   "explanation": "The guideline describes the EHR order entry as the placer and the AP-LIS as the filler, with one exchange for orders and updates and one for returning reports [[src:jpi:34221632]]. The EHR sends the request, so it is the placer, not the filler.",
+   "back": "lis-ehr-link",
+   "topic": "order placer and filler"
+  },
+  {
+   "id": "q4",
+   "stem": "The scanned outside report shows the patient's surname with a hyphen that your registration record lacks. The date of birth matches and there is no outside record number. What is the best next step?",
+   "options": {
+    "A": "Accept the report as this patient's, since the date of birth matches and only a hyphen differs",
+    "B": "Verify identity with additional identifiers under local procedure before relying on the report",
+    "C": "Accept the report with a note in the chart that the surname spelling differs from registration",
+    "D": "Set the report aside as unusable until the outside laboratory reissues it under the registered name"
+   },
+   "answer": "B",
+   "explanation": "CLIA expects positive identification on reports, and one study cited in a 2019 paper found wrong specimen-to-patient linkage to be a large share of process errors [[src:reg:cfr42-1291]] [[src:jpi:31463161]]. Setting the report aside goes too far, since the information may matter. Acting on a partial match, with or without a note, accepts an avoidable risk. The sources do not set how many identifiers to match, so follow local policy.",
+   "back": "patient-id",
+   "topic": "near-match patient identity"
+  },
+  {
+   "id": "q5",
+   "stem": "A search of the current EHR finds no prior anatomic pathology result for the patient. What is the best interpretation?",
+   "options": {
+    "A": "The patient has had no pathology specimen at this institution, so the history is negative",
+    "B": "The legacy system is mirrored in the EHR, so a missing result means none exists",
+    "C": "Referred-in patients receive local record numbers, so the EHR search covered them",
+    "D": "It proves little, since older results may sit in an archive or former system"
+   },
+   "answer": "D",
+   "explanation": "One department moved only about 10 years of results into its EHR and kept older data in a separate archive. Referred-in patients without a local record number were missed by the EHR transfer, though the archive included them [[src:jpi:40786003]]. One tutorial warns that an archive does not mirror the legacy LIS [[src:deck:2023_202342]]. These are single-site accounts, but they show why absence of a result is weak evidence.",
+   "back": "prior-results",
+   "topic": "absence of prior results"
+  },
+  {
+   "id": "q6",
+   "stem": "CLIA text on referred specimens says what about the referring laboratory and the testing laboratory's report?",
+   "options": {
+    "A": "It may not revise the results or interpretation, and must retain or produce an exact copy",
+    "B": "It may reformat the interpretation to match its own template, keeping a summary copy",
+    "C": "It may merge both laboratories' findings into one report issued under its own name",
+    "D": "It may leave out where the testing was performed once its own report is signed and complete"
+   },
+   "answer": "A",
+   "explanation": "The regulation prohibits revising the testing laboratory's results or information related to their interpretation, requires the referring laboratory to retain or produce an exact duplicate of the testing laboratory's report, and requires the orderer to be told which location did the test [[src:reg:cfr42-1291]]. This is regulation. Whether it covers your consult workflow is a compliance question.",
+   "back": "documentation-reports",
+   "topic": "referred testing rule"
+  },
+  {
+   "id": "q7",
+   "stem": "A reported result is found to contain an error. Which action matches the CLIA requirement?",
+   "options": {
+    "A": "Replace the original report so the chart shows the accurate version going forward",
+    "B": "Tell the ordering person promptly, issue a corrected report, and retain both versions",
+    "C": "Hold the correction until the next routine reporting cycle, then issue a revised report",
+    "D": "Issue a corrected report promptly and drop the superseded one from the record to limit confusion"
+   },
+   "answer": "B",
+   "explanation": "The regulation requires prompt notification, a promptly issued corrected report, and retained copies of the original and the corrected report [[src:reg:cfr42-1291]]. Replacing the original or dropping it from the record loses it, which is the tempting but non-compliant shortcut.",
+   "back": "documentation-reports",
+   "topic": "corrected reports"
+  },
+  {
+   "id": "q8",
+   "stem": "A colleague asks how scanned outside reports are indexed and linked to cases in your EHR. What does the evidence behind this module support?",
+   "options": {
+    "A": "Scanned reports are indexed by accession number and linked to the matching LIS case record",
+    "B": "Scanned reports are stored as searchable discrete data fields in the EHR",
+    "C": "The sources do not cover this, so ask your informatics team and check local policy",
+    "D": "Scanned reports are indexed by patient and date, as in most EHR document modules"
+   },
+   "answer": "C",
+   "explanation": "The reviewed sources do not describe how scanned outside documents are stored, indexed or linked, and the module says so in plain words. The other choices state specifics that no source supports.",
+   "back": "gaps",
+   "topic": "limits of the evidence"
+  }
+ ],
+ "evidence": [
+  {
+   "src": "deck:2024_202405",
+   "supports": "Clinical results are high-volume and discrete, AP results are text-heavy and display differently in the EHR, and clinicians need related AP and CP results together."
+  },
+  {
+   "src": "deck:2024_202434",
+   "supports": "Anatomic results typically reach the chart as narrative text, and surgical pathology lacks a standard terminology for discrete diagnoses."
+  },
+  {
+   "src": "toolkit:AppendixI-",
+   "supports": "A 2013 requirements list includes scanning in outside paper documents and flagging a case corrected or with an addendum after sign-out."
+  },
+  {
+   "src": "toolkit:1Useofth",
+   "supports": "The LIS is the system of record for lab results, and HL7 translation and EHR reformatting can introduce errors."
+  },
+  {
+   "src": "jpi:34221632",
+   "supports": "EHR as order placer and AP-LIS as order filler, the two exchanges between them, and AP-LIS becoming EHR modules."
+  },
+  {
+   "src": "reg:cfr42-1291",
+   "supports": "CLIA rules on patient identification on reports, accurate transmission to the final destination, referred testing, and corrected reports."
+  },
+  {
+   "src": "jpi:31463161",
+   "supports": "Specimen identification error rates, the share due to wrong specimen-to-patient linkage, and the reported effect of barcodes."
+  },
+  {
+   "src": "deck:2025_030",
+   "supports": "One vendor's proposed use of a synthetic patient ID bridged to an internal accession for consult cases."
+  },
+  {
+   "src": "jpi:40786003",
+   "supports": "Single-site migration findings on referred-in patients without local record numbers, merged charts, and a separate archive for older data."
+  },
+  {
+   "src": "deck:2023_202342",
+   "supports": "An archive does not mirror the old LIS, users must be told what it holds, and amendments and addenda are hard to carry over."
+  },
+  {
+   "src": "jpi:29387505",
+   "supports": "One site's report from 2017 on weak free-text search of past reports and on concerns about preliminary frozen section text going to the chart."
+  }
+ ],
+ "handout": {
+  "points": [
+   "Discrete results can be sorted, flagged and trended. Narrative reports and scanned documents have to be read.",
+   "Anatomic pathology results usually reach the chart as narrative text, not as discrete diagnoses.",
+   "Do not assume a scanned outside report is searchable or flagged.",
+   "The LIS is the laboratory's system of record; the EHR holds a translated copy that can differ.",
+   "In a typical design, the EHR places the order and the AP-LIS fills it and returns the report.",
+   "A CLIA report must carry positive patient identification; a name alone is weak evidence.",
+   "Outside and referred-in patients may lack a local record number, which raises identity risk.",
+   "No result in the current chart does not prove there is no prior result. Older data may be in an archive or former system.",
+   "A corrected report keeps the original, and the ordering person must be notified promptly.",
+   "This topic has thin evidence. Where sources are silent, follow local policy and ask informatics."
+  ],
+  "checklist": [
+   "Compare more than the name against the registration record before using outside material.",
+   "Read the scanned report in full; do not rely on search or flags.",
+   "Note which outside material you reviewed in your consult note.",
+   "Ask whether an archive or former LIS holds older results.",
+   "If a chart value looks wrong, compare it with the LIS version.",
+   "After sign-out, confirm that the report appears in the chart.",
+   "Handle corrections as corrected reports that keep the original.",
+   "Ask informatics or compliance about local rules where this module has gaps."
+  ]
+ },
+ "scene": "layers",
+ "code": "lis.2",
+ "topic": "LIS and EHR use by pathologists",
+ "mtype": "skill",
+ "domain_name": "Laboratory Information Systems"
+}
